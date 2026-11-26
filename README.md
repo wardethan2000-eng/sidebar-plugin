@@ -15,10 +15,15 @@ new facts to that research). See [plugins/sidebar/README.md](plugins/sidebar/REA
 
 In Claude Code: `/plugin install sidebar --marketplace wardethan2000-eng/sidebar-plugin`
 
+## Install in Gemini
+
+The same skills, generated for the Gemini app, are in `gemini/skills/`. See [gemini/README.md](gemini/README.md).
+
 ## Releasing a change
 
 Edit the plugin under `plugins/sidebar/`, bump `version` in `plugins/sidebar/.claude-plugin/plugin.json`,
-and push to `main`.
+and push to `main`. Then run `python3 gemini/build.py` and commit `gemini/skills/` with it, so the Gemini
+copies match (`python3 gemini/build.py --check` fails when they don't).
 
 `references/matter-files.md` is copied into every skill folder. After editing it, copy it to the others and
 check that they match:

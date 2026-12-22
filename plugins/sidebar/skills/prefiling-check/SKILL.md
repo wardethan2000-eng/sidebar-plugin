@@ -43,8 +43,10 @@ Ask, in one message, only what you can't find in the Project, the file, or
   that isn't in the Project.
 - **The deadline:** the filing date, or the date that starts the clock
   (service of their motion, an order).
-- **The court's rules:** the local rule and the judge's own requirements on
-  length, format and filing, as text or a file, if the user wants them checked.
+- **The court's rules:** judge-specific standing orders or local rules outside
+  Sidebar's supported rule sets (Sidebar fetches `Fed. R. Civ. P.`, `Fed. R.
+  Evid.`, `Fed. R. App. P.`, `D. Kan. Rule`, `10th Cir. R.`, and `Kan. Sup. Ct.
+  R.` directly via `read_statutes`).
 - **Their strongest point,** if the user has a view.
 - If `matter.md` or `facts.md` doesn't exist yet: anything its template needs
   that you can't find.
@@ -55,15 +57,25 @@ in the report what could not be checked without it.
 ## 3. Check every citation
 
 Run `check_citations` on the full text of the draft. If it is over 400,000
-characters, check it in sections. For each case it reports whether:
-- the case exists;
-- the name and year match;
-- each quote appears word for word;
-- each pin cite is on the right page;
-- each short form resolves.
+characters, check it in sections. For each authority it reports whether:
+- each case exists, the name and year match, and it has not been reversed or
+  vacated in direct appellate history;
+- each quote appears word for word and each pin cite is on the right page;
+- each short form resolves;
+- each supported federal or state statute, regulation, and court rule (U.S.C.,
+  C.F.R., K.S.A., K.A.R., RSMo, C.R.S., and Federal, D. Kan., 10th Cir., and
+  Kansas Supreme Court Rules) exists and has not been repealed.
 
-Every problem goes on the fix list. It doesn't check statutes or record cites:
-steps 7 and 8 cover them.
+Every problem goes on the fix list. Record cites are checked in step 7, and
+exact statutory/regulatory/rule wording is confirmed via `read_statutes` in
+step 8.
+
+**Long briefs / turn limits:** on long drafts (20+ authorities) or in chat apps
+with a per-turn tool-call cap, split into two clean stages — Stage 1:
+`check_citations`, `read_statutes` (statutes, regulations, and court rules),
+`check_good_law_batch`, and `find_passages_batch` on key authorities, then give
+an interim checkpoint report; Stage 2: `citing_cases_batch`, adverse authority,
+red team, and final `verify_memo` report in the next turn.
 
 ## 4. Our authorities
 
@@ -81,9 +93,9 @@ which are left.
    - a fact-bound result stated as a general rule;
    - "always" or "never" where the court hedged;
    - a quote cut or bracketed so that it says more than the court did.
-2. **Later courts that cut it back.** Use `citing_cases(case,
-   query='distinguish! OR limit! OR inapposite OR "not applicable" OR declin!')`.
-   Run it again with a query built from the facts the other side will use to
+2. **Later courts that cut it back.** Batch the key authorities into
+   `citing_cases_batch(cases=[...], query='distinguish! OR limit! OR inapposite OR "not applicable" OR declin!')`.
+   Run a second `citing_cases_batch` with a query built from the facts the other side will use to
    set our case apart.
 3. **Binding or not.** An unpublished decision, or one from a court that
    doesn't bind the forum, cited as if it controls, is a fix. `get_cases` gives
@@ -94,7 +106,7 @@ which are left.
 
 - **Standard and elements.** Compare the draft's standard with
   `legal_standard(motion, forum)`, and each claim's elements with
-  `claim_elements(claim, jurisdiction)`. Flag wording that is outdated, from the
+  `claim_elements_batch` (or `claim_elements`). Flag wording that is outdated, from the
   wrong court system (federal or Kansas state), or softened in our favor. The
   authorities those tools rank highest that the draft doesn't cite are the ones
   the other side will.
@@ -102,7 +114,7 @@ which are left.
   the courts that bind the forum (`research_plan` lists them) and `forum` set,
   plus a fact-pattern query, for decisions that went the other way. Directly adverse binding authority the draft doesn't address is a
   fix: the other side will cite it, and counsel may have a duty to disclose it.
-- **Facts like ours, the other way.** Run `citing_cases` on our key authorities
+- **Facts like ours, the other way.** Run `citing_cases_batch` on our key authorities
   with a query from our facts, for later cases on similar facts that came out
   against our position.
 - **Their brief.** If we are responding or replying, list every argument and
@@ -154,16 +166,20 @@ treats as undisputed that the ledger marks disputed or assumed is a fix.
 ## 8. What can't be checked
 
 Say each of these plainly under "Not checked". Never fill the gap from memory.
-- **Court rules:** page or word limits, fonts, formatting, certificates,
-  conferral, proposed orders, the judge's own requirements. Check them only
-  against rule text the user gave or that is in the Project, and quote it.
-  Otherwise list what the user should check.
-- **The deadline:** compute it with `compute_deadline` when the trigger date is
+- **Court rules:** fetch applicable rules directly via `read_statutes`
+  (`Fed. R. Civ. P.`, `Fed. R. Evid.`, `Fed. R. App. P.`, `D. Kan. Rule`,
+  `10th Cir. R.`, `Kan. Sup. Ct. R.`) to check length, format, conferral, and
+  briefing requirements. For judge-specific standing orders or local rules
+  outside those sets, check only against text the user gave or that is in the
+  Project, and quote it; otherwise list what the user should check.
+- **The deadline:** compute it with `compute_deadline` (or
+  `compute_deadlines_batch` for multiple dates) when the trigger date is
   known (`rule='list'` shows the periods it knows). Otherwise say it is unknown.
-- **Statutes:** batch all cited sections into `read_statutes` (with
-  `as_of` when the law on a past date matters, or the Missouri, Colorado and
-  Texas tools) and confirm any quote. Other statutes and regulations have no
-  tool: list them.
+- **Statutes and regulations:** batch all cited sections into `read_statutes`
+  (covering U.S.C., C.F.R./eCFR, K.S.A., K.A.R., RSMo, C.R.S., Texas, and
+  supported court rules, with `as_of` when historical law applies for K.S.A.,
+  U.S.C., or eCFR) and confirm every quote. List only jurisdictions or agency
+  sources outside `read_statutes` under Not checked.
 - **Cases after the local copy's date** (the tools state it). A CourtListener
   search with `search_courtlistener` uses the user's daily requests: offer it
   for the key issues, and run it only if the user agrees.
@@ -271,10 +287,11 @@ as a new version and keep the old one.
 
 1. Our file must check out too. Write the whole file into `verify_memo`: the full text you would save,
    never an extract. Fix what it lists as still to fix and run it again.
-   Stop when it says final, or when the only items left are ones you have
-   checked and found fine; name those in the chat. A case it can't find that our
-   file itself reports as missing (their citation) doesn't hold the file
-   back.
+   Stop when it says final, or when every remaining item is an explicitly
+   categorized non-blocker (such as an opposing brief's fabricated/missing
+   citation that our file itself reports as missing, or an unpaged
+   regional-reporter pin cite that Sidebar lacks); name those non-blockers in
+   the chat.
 2. Save the file `verify_memo` returned, exactly as returned and with its
    last line, with the Projects tool at its path
    (on a later draft, over the same file). Don't edit it afterwards: a later edit

@@ -24,7 +24,7 @@ Read `matter.md` and `facts.md` at the Project root (formats and rules:
 last recheck. If `matter.md` doesn't exist, you will create it in step 7; ask
 only for what its template needs that you can't find.
 
-List the work files: everything in `claims/`, `motions/`, `briefs/` and
+List the work files: everything in `claims/`, `motions/`, `briefs/`, `liens/` and
 `research/`, and any other work file in `matter.md`'s Files index. Leave out
 source documents (pleadings, transcripts, exhibits): they hold no findings.
 
@@ -79,13 +79,14 @@ without its date moving.
    recheck file, or the work file's Good law column). Look for new SUBSEQUENT
    HISTORY, a new STRONG or POSSIBLE flag, and new decisions in the LATEST
    WORD. Note the "cited by" count.
-2. **New citing cases:** `citing_cases(case, since=<since>,
-   order_by='newest')`. For a key case with many, run it again with
-   `query='overrul! OR abrogat! OR disapprov! OR limit! OR distinguish! OR
-   declin!'`, and again with a query from our facts.
+2. **New citing cases:** batch the cases into `citing_cases_batch(cases=[...],
+   since=<since>)` (with `order_by='newest'` in dict entries when needed). For
+   key cases with many hits, run a second `citing_cases_batch` with
+   `query='overrul! OR abrogat! OR disapprov! OR limit! OR distinguish! OR declin!'`,
+   and another with a query from our facts.
 3. **Older decisions added:** after an earlier recheck, if the cited-by count
    rose by more than the new citing cases found, older decisions were added to
-   the copy. For key cases, run `citing_cases` once more without `since`, with
+   the copy. For key cases, run `citing_cases_batch` once more without `since`, with
    the same negative-words query.
 4. **Read before judging.** For each new case that could matter, use
    `find_passages_batch` with the propositions our file relies on. Don't judge
@@ -93,17 +94,21 @@ without its date moving.
 
 ## 5. Statutes, standards and elements
 
-- **Kansas statutes:** batch them into `read_statutes` with `as_of` set to `<last recheck, or the
-  file's last_run>)`. If the text in force then isn't the current text, the
-  statute was amended since: read what changed. Then
+- **Statutes and regulations with `as_of` (K.S.A., U.S.C., and C.F.R./eCFR):**
+  batch them into `read_statutes` with `as_of` set to `<last recheck, or the
+  file's last_run>`. If the text in force then differs from the current text,
+  the provision was amended since: read what changed. Then run
   `cases_citing_statute(section, filed_after=<since>)` for new cases applying
   it.
-- **Missouri, Colorado and Texas statutes:** those tools have no `as_of`.
-  Compare the current text with any quote in the file.
-- **Other statutes and regulations:** no tool. List them under Not checked.
+- **K.A.R., Missouri (RSMo), Colorado (C.R.S.), Texas, and court rules
+  (`Fed. R. Civ. P.`, `Fed. R. Evid.`, `Fed. R. App. P.`, `D. Kan.`, `10th Cir.`,
+  `Kan. Sup. Ct. R.`):** batch them into `read_statutes` and compare the current
+  text with any quote or rule requirement in the file.
+- **Other jurisdictions/sources:** list only statutes, regulations, or local
+  rules outside `read_statutes` under Not checked.
 - **Standards and elements a conclusion rests on:** call `legal_standard` or
-  `claim_elements` again with `filed_after=<since>`. A newer binding statement
-  in different words is a change worth reporting.
+  `claim_elements_batch` (or `claim_elements`) again with `filed_after=<since>`.
+  A newer binding statement in different words is a change worth reporting.
 
 ## 6. Sort what changed
 
@@ -137,8 +142,10 @@ daily requests it would use (1 each). Run only what the user approves.
    at the top of Changes.
 2. Write the whole file into `verify_memo`: the full text you would save,
    never an extract. Fix what it lists as still to fix and run it again.
-   Stop when it says final, or when the only items left are ones you have
-   checked and found fine; name those in the chat.
+   Stop when it says final, or when every remaining item is an explicitly
+   categorized non-blocker (such as an opposing brief's fabricated/missing
+   citation or an unpaged regional-reporter pin cite that Sidebar lacks); name
+   those non-blockers in the chat.
 3. Save the file `verify_memo` returned, exactly as returned and with its
    last line, with the Projects tool. Don't edit it afterwards: a later edit
    needs another `verify_memo`. (If the connector has no `verify_memo`, run

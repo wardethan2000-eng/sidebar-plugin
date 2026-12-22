@@ -41,10 +41,10 @@ Ask, in one message, only what you can't find in the Project, the file, or
   - expert reports;
   - declarations or affidavits;
   - if we're responding: their memorandum and statement of facts.
-- The court's summary judgment rule text, if it isn't in the Project. In federal
-  court that's the local rule (D. Kan. Rule 56.1); in Kansas state court, Supreme
-  Court Rule 141. Use the version the user supplies or one you have fetched, not
-  memory, for the format of the facts statement.
+- Judge-specific standing orders or local summary-judgment rules outside
+  Sidebar's supported rule sets (Sidebar fetches `Fed. R. Civ. P. 56`,
+  `D. Kan. Rule 56.1`, `K.S.A. 60-256`, and `Kan. Sup. Ct. R. 141` directly
+  via `read_statutes` — don't ask the user to paste those).
 - For an update: only what is new since `last_run` (new transcripts, new
   productions, rulings, an amended pleading).
 - If `matter.md` or `facts.md` doesn't exist yet: anything its template needs
@@ -55,16 +55,23 @@ the facts that depend on it as unknown.
 
 ## 3. Ground it in Sidebar
 
+- **Rules and statutes:** fetch the governing summary-judgment rules directly
+  with `read_statutes` (`Fed. R. Civ. P. 56` and `D. Kan. Rule 56.1` in federal
+  court; `K.S.A. 60-256` and `Kan. Sup. Ct. R. 141` in Kansas state court), plus
+  any controlling federal or state statutes/regulations (with `as_of` if
+  historical text applies). Follow the fetched rule text for the format of the
+  statement of uncontroverted facts rather than memory.
 - **Standard:** `legal_standard("summary judgment", forum)`. Use its binding wording
   and authorities. Don't state the standard from memory.
-- **Elements:** call `claim_elements(claim, jurisdiction)` for every claim and
-  affirmative defense at issue. Note which side bears the burden of proof at
-  trial on each element: it decides what the movant must show.
+- **Elements:** batch every claim and affirmative defense at issue into
+  `claim_elements_batch` (or `claim_elements` for a single claim). Note which
+  side bears the burden of proof at trial on each element: it decides what the
+  movant must show.
 - Confirm quotes with `find_in_case` and batch all pins in `check_pin_cites`.
   Run `check_good_law_batch` on all cases relied on beyond the standard.
 - **Contested legal points** (a doctrine that could defeat an element): use
-  `research_plan` and `search_cases_batch`, with `citing_cases` and a fact query to find
-  cases on similar facts.
+  `research_plan` and `search_cases_batch`, with `citing_cases_batch` (or
+  `citing_cases`) and a fact query to find cases on similar facts.
 
 ## 4. Do the analysis
 
@@ -152,9 +159,12 @@ missing: [<documents asked for and not provided>]
 
 1. Write the whole file into `verify_memo`: the full text you would save,
    never an extract. Fix what it lists as still to fix and run it again.
-   Stop when it says final, or when the only items left are ones you have
-   checked and found fine; name those in the chat. It checks case
-   citations, not record cites.
+   Stop when it says final, or when every remaining item is an explicitly
+   categorized non-blocker (such as an opposing brief's fabricated/missing
+   citation or an unpaged regional-reporter pin cite that Sidebar lacks); name
+   those non-blockers in the chat. It checks case citations, supported
+   statutes/regulations/court rules, and direct appellate history, not record
+   cites.
 2. Save the file `verify_memo` returned, exactly as returned and with its
    last line, with the Projects tool at its path
    (on an update, over the same file). Don't edit it afterwards: a later edit

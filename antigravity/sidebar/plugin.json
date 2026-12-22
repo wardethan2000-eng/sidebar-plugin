@@ -1,0 +1,15 @@
+{
+  "name": "sidebar",
+  "displayName": "Sidebar",
+  "version": "0.7.0",
+  "description": "Case-law research and litigation skills powered by the Sidebar MCP server: potential claims, motion to dismiss, summary judgment, brief teardown, pre-filing check, authority rechecks, Kansas mechanic's liens, and compounding open research.",
+  "author": {
+    "name": "Ethan Ward"
+  },
+  "repository": "https://github.com/wardethan2000-eng/sidebar-plugin",
+  "suggestedPrompts": [
+    "Analyze potential claims and filing deadlines for this matter using Sidebar",
+    "Run a brief teardown on the opposing brief in this workspace",
+    "Start open-ended legal research on this matter and rank candidate theories"
+  ]
+}

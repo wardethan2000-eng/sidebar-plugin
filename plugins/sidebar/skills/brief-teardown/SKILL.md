@@ -39,15 +39,20 @@ Ask only for what is missing from the Project, `matter.md` and `facts.md`:
 
 ## 3. Check every citation
 
-Run `check_citations` on the full text of their brief. It reports, for each
-citation, whether:
-- the case exists;
-- the name and year match;
-- each quote appears word for word;
-- each pin cite is on the right page;
-- each short form resolves.
+Run `check_citations` on the full text of their brief. It automatically
+reports, for each authority, whether:
+- each case exists, the name and year match, and it has not been reversed or
+  vacated in direct appellate history;
+- each quote appears word for word and each pin cite is on the right page;
+- each short form resolves;
+- each cited federal or state statute, regulation, or court rule (U.S.C.,
+  C.F.R., K.S.A., K.A.R., RSMo, C.R.S., and Federal, D. Kan., 10th Cir., and
+  Kansas Supreme Court Rules) exists and has not been repealed.
 
-List every problem it finds.
+Also batch every statute, regulation, and court rule their brief quotes or
+relies on into `read_statutes` (with `as_of` for K.S.A., U.S.C., or eCFR when
+historical text applies) and verify opposing counsel's exact quotes and
+paraphrases against the official text. List every problem found.
 
 ## 4. Work through their key authorities
 
@@ -58,18 +63,18 @@ The key authorities are the 5–12 cases their main arguments rest on. For each 
    stretched to fit.
 2. **Good law.** Batch them into `check_good_law_batch`. Note any negative treatment and the latest
    word from the forum's high court.
-3. **Later courts that cut it back.** Use `citing_cases(case,
-   query='distinguish! OR limit! OR inapposite OR "not applicable" OR declin!')`.
-   Run it again with a query built from our facts, to find later cases that
-   reached the opposite result on facts closer to ours.
+3. **Later courts that cut it back.** Batch their key authorities into
+   `citing_cases_batch(cases=[...], query='distinguish! OR limit! OR inapposite OR "not applicable" OR declin!')`.
+   Run a second `citing_cases_batch` with a query built from our facts, to find
+   later cases that reached the opposite result on facts closer to ours.
 4. **Binding or not.** If they cite out-of-forum or unpublished authority as if it
    controls, say so.
 
 ## 5. Standards, elements, omissions and facts
 
 - If their brief states a standard or a claim's elements, compare it with
-  `legal_standard` and `claim_elements` for the forum. Flag wording that is
-  outdated, softened or overstated.
+  `legal_standard` and `claim_elements_batch` (or `claim_elements`) for the
+  forum. Flag wording that is outdated, softened or overstated.
 - **Omissions:** the authorities those tools rank highest that they don't cite,
   and adverse binding authority they skip. Use `search_cases_batch` on the issues,
   binding courts only.
@@ -121,10 +126,11 @@ last_run: <YYYY-MM-DD>
 
 1. Our file must check out too. Write the whole file into `verify_memo`: the full text you would save,
    never an extract. Fix what it lists as still to fix and run it again.
-   Stop when it says final, or when the only items left are ones you have
-   checked and found fine; name those in the chat. A case it can't find that our
-   file itself reports as missing (their citation) doesn't hold the file
-   back.
+   Stop when it says final, or when every remaining item is an explicitly
+   categorized non-blocker (such as an opposing brief's fabricated/missing
+   citation that our file itself reports as missing, or an unpaged
+   regional-reporter pin cite that Sidebar lacks); name those non-blockers in
+   the chat.
 2. Save the file `verify_memo` returned, exactly as returned and with its
    last line, with the Projects tool at its path. Don't edit it afterwards: a later edit
    needs another `verify_memo`. (If the connector has no `verify_memo`, run

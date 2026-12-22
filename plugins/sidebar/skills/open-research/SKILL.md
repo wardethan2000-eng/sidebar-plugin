@@ -114,8 +114,9 @@ Follow `angles.md`. In short:
    don't redo their elements or deadlines. Its rejected claims count as
    dispelled.
 5. **Kill tests.** For each candidate, run the 1–3 cheapest disproofs now:
-   limitations (`limitations_period` + `compute_deadline`), an element the
-   facts can't meet (`claim_elements`), a contract clause, a binding
+   limitations (`limitations_period_batch` + `compute_deadlines_batch`, or the
+   single tools for one), an element the facts can't meet
+   (`claim_elements_batch` / `claim_elements`), a contract clause, a binding
    rejection (adverse search), a doctrine bar, a remedy that isn't available.
    - **killed:** goes to `dispelled.md` with the authority and a "revive if";
    - **wounded:** marked weakened;
@@ -138,10 +139,13 @@ For each item in scope, best-ranked first:
    it a Q-id, its parent and its theory.
 2. **The law, facts set aside.** Call `research_plan(question,
    jurisdiction)` and follow it:
-   - the statute first;
-   - discovery searches, even for cases you remember;
-   - the forward chase (`citing_cases` with `query=`) and the backward chase
-     (`cited_authorities`);
+   - the statute, regulation, or court rule first via `read_statutes` (U.S.C.,
+     C.F.R./eCFR, K.S.A., K.A.R., RSMo, C.R.S., Texas, and Federal/D. Kan./10th
+     Cir./Kan. Sup. Ct. Rules, with `as_of` for K.S.A., U.S.C., or eCFR when
+     historical text applies);
+   - discovery searches (`search_cases_batch`), even for cases you remember;
+   - the forward chase (`citing_cases_batch` / `citing_cases` with `query=`)
+     and the backward chase (`cited_authorities`);
    - holdings read with `find_passages_batch`;
    - `check_good_law_batch`'s LATEST WORD;
    - adverse authority.
@@ -149,7 +153,7 @@ For each item in scope, best-ranked first:
    Write the Rule section from this pass: verbatim quotes, pins, binding or
    persuasive, and no F-ids.
 3. **Cases like ours, both outcomes:** fact-pattern searches and
-   `citing_cases(leading case, query=<facts>)`.
+   `citing_cases_batch` (or `citing_cases`) on leading cases with `query=<facts>`.
 4. **If the forum is silent,** climb the persuasive ladder in `angles.md`, in
    order, and label each authority with its leap.
 5. **Apply** the law to the facts by F-id. Say which facts carry the answer
@@ -187,8 +191,10 @@ memo. "Nothing found" in a known hole is not "no authority".
    court's; put a paraphrase, or the other side's argument, without them.
 2. Write the whole file into `verify_memo`: the full text you would save,
    never an extract. Fix what it lists as still to fix and run it again.
-   Stop when it says final, or when the only items left are ones you have
-   checked and found fine; name those in the chat.
+   Stop when it says final, or when every remaining item is an explicitly
+   categorized non-blocker (such as an opposing brief's fabricated/missing
+   citation or an unpaged regional-reporter pin cite that Sidebar lacks); name
+   those non-blockers in the chat.
 3. Save the file `verify_memo` returned, exactly as returned and with its
    last line, as `research/memos/Q-<nnn>-<slug>.md` with the
    Projects tool. Don't edit it afterwards: a later edit
@@ -209,8 +215,10 @@ memo. "Nothing found" in a known hole is not "no authority".
 
    A memo whose version changed marks every memo and theory resting on it
    needs-recheck.
-5. If the connector offers `check_research_ledger`, run it on the index and
-   `facts.md`, and fix what it flags.
+5. Run `check_research_ledger` on `research/index.md`, `facts.md`,
+   `research/theories.md`, `research/dispelled.md`, and the updated memos, and
+   fix every count, sentinel, fact-drift, version-cascade, confidence-cap, or
+   shared-premise issue it flags.
 
 Then start the next item.
 

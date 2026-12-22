@@ -60,17 +60,21 @@ what depends on it as unknown.
   accounting, constructive trust), and claims against third parties (agents,
   guarantors, insurers, sellers up the chain). Write down each candidate before
   judging it.
-- **Elements:** `claim_elements(claim, jurisdiction)` for each candidate. Take
-  the elements from the binding statement it quotes, and cite that case.
-- **Limitations:** `limitations_period(claim, jurisdiction)` for each candidate.
-  Use the section the courts apply, the accrual rule they state, and any repose
-  limit in the statute text. Never take a period from memory.
-- **Statutory claims:** batch all relevant sections in `read_statutes` (or the
-  state tools), and `cases_citing_statute` for how courts apply it. Note
-  pre-suit notice, fee-shifting and penalty provisions.
+- **Elements:** batch candidates into `claim_elements_batch` (up to 6 per call;
+  or `claim_elements` for one). Take the elements from the binding statement it
+  quotes, and cite that case.
+- **Limitations:** batch candidates into `limitations_period_batch` (up to 6 per
+  call; or `limitations_period` for one). Use the section the courts apply, the
+  accrual rule they state, and any repose limit in the statute text. Never take
+  a period from memory.
+- **Statutory and regulatory claims:** batch all relevant federal and state
+  sections into `read_statutes` (U.S.C., C.F.R./eCFR, K.S.A., K.A.R., RSMo,
+  C.R.S., Texas — with `as_of` for K.S.A., U.S.C., or eCFR when the law on an
+  earlier accrual or contract date matters), and `cases_citing_statute` for how
+  courts apply them. Note pre-suit notice, fee-shifting and penalty provisions.
 - **Similar facts:** run `search_cases_batch` with fact-pattern queries for the
-  strongest claims, and `citing_cases` on the leading case, to find outcomes on
-  facts like these.
+  strongest claims, and `citing_cases_batch` on the leading cases, to find
+  outcomes on facts like these.
 - **Confirm** every quote with `find_in_case` and every pin with
   `check_pin_cites`. Run `check_good_law_batch` on the cases the analysis relies on.
 
@@ -82,8 +86,9 @@ For each claim, record:
   id and source, e.g. `F-004 (Purchase Agmt. at 2)`. Then list the facts still
   needed.
 - **Limitations:** the statute section, the accrual date and why, the period,
-  and the **last day to file** from `compute_deadline` (accrual date, period in
-  years or months, the forum's court), with its safe date if it gives one.
+  and the **last day to file** from `compute_deadlines_batch` (or
+  `compute_deadline`: accrual date, period in years or months, the forum's
+  court), with its safe date if it gives one.
   Flag every open question: discovery or tolling, repose, and a contract clause
   that shortens the period.
   If the accrual date is unknown, give the range, and use the earliest date for
@@ -167,8 +172,10 @@ Elements per <case, pin>:
 
 1. Write the whole file into `verify_memo`: the full text you would save,
    never an extract. Fix what it lists as still to fix and run it again.
-   Stop when it says final, or when the only items left are ones you have
-   checked and found fine; name those in the chat.
+   Stop when it says final, or when every remaining item is an explicitly
+   categorized non-blocker (such as an opposing brief's fabricated/missing
+   citation or an unpaged regional-reporter pin cite that Sidebar lacks); name
+   those non-blockers in the chat.
 2. Save the file `verify_memo` returned, exactly as returned and with its
    last line, with the Projects tool at its path
    (on an update, over the same file). Don't edit it afterwards: a later edit

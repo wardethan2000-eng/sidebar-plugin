@@ -87,13 +87,20 @@ in the report what depends on it.
 
 Call `read_statutes` in one batch for K.S.A. 60-1101, 60-1102 and 60-1105, and add 60-1103
 (subcontractors and suppliers), 60-1103a (residential improvement), 60-1103b
-(new residential) and 60-1111 (public works) when they apply. Work from the
+(new residential) and 60-1111 (public works) when they apply. When the job spans
+earlier years or possible statutory amendments, also pass `as_of` (the contract
+or first-furnishing date) in `read_statutes` to confirm whether any governing
+section changed while work was underway. Work from the
 text it returns, not from memory: the periods, the extension rule, the notice
 requirements and the service rules all come from it. Quote the subsection for
 each requirement you list.
 
-Then build the **deadline table** with `compute_deadline` (court `kansas`,
-period in months, from the last-furnished date). One row each, where it applies:
+Then build the **deadline table** with `compute_deadlines_batch` (or
+`compute_deadline`, court `kansas`) using the named Kansas mechanic's lien
+rules (`ks_lien_gc` for original contractors, `ks_lien_sub` for subcontractors
+and suppliers, `ks_lien_extension` for the notice of extension / extended
+filing period, and `ks_lien_foreclose` for the one-year foreclosure deadline).
+One row each, where it applies:
 - the lien filing deadline;
 - the notice-of-extension deadline and the extended filing deadline (property
   other than residential only; read the extension subsection for who the notice
@@ -147,14 +154,17 @@ Statuses:
   it.
 - **Not lienable**: see below.
 
-**Reconcile to the claimed amount.** Show the arithmetic in full:
-contract price + approved change orders + documented extras − work not
-performed − payments − credits and back-charges = amount claimed. Then check
-that the line items add up to the same total, to the cent. Any gap between the
-total and what the documents account for is an unsupported row of its own.
-A lien whose attachment did not account for part of the total is exactly what
-an owner or contractor attacks (see *In re Lien Against the District at City
-Center*, below).
+**Reconcile to the claimed amount in code.** Always run `reconcile_lien` with
+the `contract_amount`, `approved_change_orders`, `unapproved_extras`,
+`unperformed_deductions`, `payments`, `credits`, `exhibit_a_items`, and
+`claimed_balance` so the arithmetic is computed to the exact cent with zero
+mental-math drift. Use the exact formatted figures and English words
+`reconcile_lien` outputs for the verified lien statement, resolve every
+discrepancy it flags, and review every non-lienable statutory warning
+(K.S.A. 60-1101 / 60-1103). Any gap between the total and what the documents
+account for is an unsupported row of its own. A lien whose attachment did not
+account for part of the total is exactly what an owner or contractor attacks
+(see *In re Lien Against the District at City Center* (unpublished), below).
 
 **Lienable items.** Read 60-1101's text for what a lien covers (labor,
 equipment, material or supplies furnished at the site, and transport). Flag
@@ -339,8 +349,9 @@ statute subsection>
 
 1. Write the whole file into `verify_memo`: the full text you would save,
    never an extract. Fix what it lists and run it again. Stop when it says
-   final, or when the only items left are ones you have checked and found
-   fine; name those in the chat.
+   final, or when every remaining item is an explicitly categorized non-blocker
+   (such as an unpaged regional-reporter pin cite that Sidebar lacks); name
+   those non-blockers in the chat.
 2. Save the file `verify_memo` returned, exactly as returned, with the
    Projects tool at its path. (Without `verify_memo`, run `check_citations` on
    the whole file and save your file.)
@@ -368,7 +379,8 @@ for newer cases.
   address for service).
 - Verification: *Trane Co. v. Bakkalapulo*, 234 Kan. 348, 352 (1983).
 - Unitemized part of the total: *In re Lien Against the District at City
-  Center*, No. 121,184 (Kan. Ct. App. Feb. 28, 2020).
+  Center*, No. 121,184 (Kan. Ct. App. Feb. 28, 2020) **(unpublished;
+  persuasive only under Kan. Sup. Ct. R. 7.04(g)(2))**.
 - Naming the contractor, amendment after the deadline: *Tradesmen
   International, Inc. v. Wal-Mart Real Estate Business Trust*, 35 Kan. App. 2d
   146 (2006).

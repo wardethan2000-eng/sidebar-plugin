@@ -47,13 +47,19 @@ and treat what depends on it as unknown.
 
 - **Standard:** call `legal_standard(motion, forum)`. Use its authorities and its
   newest binding wording. Don't state a standard from memory.
-- **Elements:** call `claim_elements(claim, jurisdiction)` for each claim at issue.
-  Take the elements from the binding statement it quotes, and cite that case.
+- **Elements:** batch all claims at issue into `claim_elements_batch` (or
+  `claim_elements` for one claim). Take the elements from the binding statement
+  it quotes, and cite that case.
+- **Statutes, regulations, and court rules:** batch controlling rules and
+  statutes into `read_statutes` — e.g. `Fed. R. Civ. P. 12`, `D. Kan. Rule 7.1`,
+  `K.S.A. 60-212`, plus any governing U.S.C., C.F.R./eCFR, K.S.A., K.A.R., RSMo,
+  C.R.S., or Texas provisions (with `as_of` for K.S.A., U.S.C., or eCFR when
+  historical text applies).
 - **Confirm every quote and pin** before it goes in the file: use `find_in_case`
   for the wording and `check_pin_cites` for the pages.
 - **Grounds beyond failure to state a claim** (limitations, jurisdiction, immunity,
   exhaustion): find the controlling authority with `search_cases_batch` and
-  `research_plan`. Read the statute with the state statute tool.
+  `research_plan`, and read the governing statutes/rules via `read_statutes`.
 - **Good law:** call `check_good_law_batch` on all cases the analysis relies on for more
   than the standard.
 
@@ -135,8 +141,10 @@ missing: [<documents asked for and not provided>]
 
 1. Write the whole file into `verify_memo`: the full text you would save,
    never an extract. Fix what it lists as still to fix and run it again.
-   Stop when it says final, or when the only items left are ones you have
-   checked and found fine; name those in the chat.
+   Stop when it says final, or when every remaining item is an explicitly
+   categorized non-blocker (such as an opposing brief's fabricated/missing
+   citation or an unpaged regional-reporter pin cite that Sidebar lacks); name
+   those non-blockers in the chat.
 2. Save the file `verify_memo` returned, exactly as returned and with its
    last line, with the Projects tool at its path
    (on an update, over the same file). Don't edit it afterwards: a later edit

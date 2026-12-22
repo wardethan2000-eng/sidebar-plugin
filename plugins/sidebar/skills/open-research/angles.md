@@ -103,8 +103,8 @@ Walk every lens. Write each candidate down before judging any of them.
    to see what was pleaded and what survived.
 4. Each doctrine a court used on facts like these is a candidate theory. Note
    the case as its first lead.
-5. Also chase the leading case of each strong theory forward with the facts:
-   `citing_cases(<case>, query='<3–5 distinctive fact words joined by OR or /p>')`.
+5. Also chase the leading cases of strong theories forward with the facts:
+   `citing_cases_batch(cases=[...], query='<3–5 distinctive fact words joined by OR or /p>')`.
 
 ## 4. Persuasive ladder (when the forum is silent)
 
@@ -137,10 +137,10 @@ Run the cheapest first. One that ends the theory saves all the others.
 
 | Test | How |
 |---|---|
-| The clock has run | `limitations_period(claim, state)`, then `compute_deadline` from the accrual date; also notice-of-claim and contract notice periods |
-| An element can't be met | `claim_elements(claim, jurisdiction)`, read against the admitted and proven facts |
+| The clock has run | `limitations_period_batch` (or `limitations_period`), then `compute_deadlines_batch` / `compute_deadline` from the accrual date; also notice-of-claim and contract notice periods |
+| An element can't be met | `claim_elements_batch` (or `claim_elements`), read against the admitted and proven facts |
 | A document bars it | read the contract or release in the Project: arbitration, exculpatory, limitation, shortened-limitations and waiver clauses |
-| Binding authority rejects it | `search_cases_batch` with `'<term> /p (reject! OR "no duty" OR "not actionable" OR "does not apply" OR declin!)'` (`court=<binding courts>`); `citing_cases(<leading case>, query='reject! OR declin! OR distinguish!')` |
+| Binding authority rejects it | `search_cases_batch` with `'<term> /p (reject! OR "no duty" OR "not actionable" OR "does not apply" OR declin!)'` (`court=<binding courts>`); `citing_cases_batch` (or `citing_cases`) with `query='reject! OR declin! OR distinguish!'` |
 | A doctrine bars it | economic loss, privity, immunity, preemption, standing, exhaustion |
 | The remedy isn't available | the statute's text, and `claim_elements` on the remedy |
 

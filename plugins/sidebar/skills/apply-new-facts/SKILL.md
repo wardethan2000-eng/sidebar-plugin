@@ -46,12 +46,15 @@ Make one list, in four passes:
    steps and its elements. Does the fact bear on one? If it does and the
    theory doesn't list the fact, that is a miss. Add the fact to the theory
    and to its memo.
-4. **Other work files:** search `claims/`, `motions/` and `briefs/` for the
+4. **Other work files:** search `claims/`, `motions/`, `briefs/` and `liens/` for the
    F-id and the fact's key words. List the matches. Don't edit those files;
    their own skills update them.
 
-If the connector offers `check_research_ledger`, run it on the index and
-`facts.md`. It returns every dependent, including indirect ones.
+Run `check_research_ledger` on `research/index.md`, `facts.md`,
+`research/theories.md`, `research/dispelled.md`, and any affected memos. It
+deterministically flags fact-status drift, missing `F-###` ids, memo version
+cascades (`needs-recheck`), confidence-cap violations, and reused `A-###`
+premises.
 
 ## 4. Re-evaluate each hit
 
@@ -88,7 +91,8 @@ needs-recheck.
 Run only this fact through the `open-research` fact hooks and lenses: new
 claims, defenses, parties, remedies, fee-shifting, clocks.
 - **A new date** starts new clocks. Run the limitations kill test now
-  (`limitations_period` + `compute_deadline`), and report the result first.
+  (`limitations_period_batch` + `compute_deadlines_batch`, or the single tools
+  for one claim), and report the result first.
 - **Other new candidates:** run their cheapest kill test only if the lawyer's
   go covers it. Otherwise queue them, each with what turns on it and its
   size.
@@ -98,8 +102,10 @@ claims, defenses, parties, remedies, fee-shifting, clocks.
 1. Update `verification` and `law_checked` in every memo you edited.
 2. For each edited memo: write the whole memo into `verify_memo`: the full text you would save,
    never an extract or just the changed part. Fix what it lists as still to fix and run it again.
-   Stop when it says final, or when the only items left are ones you have
-   checked and found fine; name those in the chat.
+   Stop when it says final, or when every remaining item is an explicitly
+   categorized non-blocker (such as an opposing brief's fabricated/missing
+   citation or an unpaged regional-reporter pin cite that Sidebar lacks); name
+   those non-blockers in the chat.
 3. Save the file `verify_memo` returned, exactly as returned and with its
    last line, over the memo with the Projects tool. Don't edit it afterwards: a later edit
    needs another `verify_memo`. (If the connector has no `verify_memo`, run
@@ -107,8 +113,11 @@ claims, defenses, parties, remedies, fee-shifting, clocks.
 4. Save `theories.md`, `dispelled.md` and the index: its facts table, theory
    table, queue and `counts`. Run `check_citations` on the entries you added
    or changed: their text as written, not a list of their cites.
-5. Write one line per change in `log.md`, each naming the F-id.
-6. Add a line to `matter.md`'s change log only if the plan changes.
+5. Run `check_research_ledger` on the updated `research/index.md`, `facts.md`,
+   `theories.md`, `dispelled.md`, and edited memos, and fix any remaining
+   count, drift, version-cascade, or confidence-cap issues it flags.
+6. Write one line per change in `log.md`, each naming the F-id.
+7. Add a line to `matter.md`'s change log only if the plan changes.
 
 ## 7. Report
 
@@ -120,5 +129,5 @@ In the chat, in this order:
 4. **Checked, no effect:** the ids, so the lawyer can see what was looked at.
 5. **Queued:** new rabbit holes and re-research, each with what turns on it.
    Ask which to run.
-6. **Other files:** the claims, motion or brief files that mention the fact
+6. **Other files:** the claims, motion, brief, or lien files that mention the fact
    and need their own update.

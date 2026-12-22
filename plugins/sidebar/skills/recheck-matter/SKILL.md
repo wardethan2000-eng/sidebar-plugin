@@ -75,7 +75,7 @@ without its date moving.
 
 ## 4. Check each case
 
-1. **Good law:** `check_good_law(case)`. Compare it with the last result (the
+1. **Good law:** batch the cases into `check_good_law_batch`. Compare each with the last result (the
    recheck file, or the work file's Good law column). Look for new SUBSEQUENT
    HISTORY, a new STRONG or POSSIBLE flag, and new decisions in the LATEST
    WORD. Note the "cited by" count.
@@ -88,12 +88,12 @@ without its date moving.
    the copy. For key cases, run `citing_cases` once more without `since`, with
    the same negative-words query.
 4. **Read before judging.** For each new case that could matter, use
-   `find_passages` on it with the proposition our file relies on. Don't judge
+   `find_passages_batch` with the propositions our file relies on. Don't judge
    from a snippet.
 
 ## 5. Statutes, standards and elements
 
-- **Kansas statutes:** `kansas_statute(section, as_of=<last recheck, or the
+- **Kansas statutes:** batch them into `read_statutes` with `as_of` set to `<last recheck, or the
   file's last_run>)`. If the text in force then isn't the current text, the
   statute was amended since: read what changed. Then
   `cases_citing_statute(section, filed_after=<since>)` for new cases applying
@@ -121,7 +121,7 @@ Put each change in one group, with the files and conclusions it touches:
 For each change that affects a conclusion, write the proposed update: the
 file, the section, what it says now, what it would say, and why (case, quote,
 pin). Confirm each quote with `find_in_case` and each pin with
-`check_pin_cite`.
+`check_pin_cites`.
 
 Cases after the copy's date are outside every check above. Offer, but don't
 run, a CourtListener search for the key cases: one

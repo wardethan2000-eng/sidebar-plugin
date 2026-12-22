@@ -99,7 +99,7 @@ Walk every lens. Write each candidate down before judging any of them.
    - `(knew OR aware OR conceal!) /p (relied OR reliance) /p (buyer OR purchaser OR customer)`
    - `(deposit OR "down payment" OR advance!) /p (abandon! OR "never started" OR "failed to perform")`
    - `(employer OR principal) /p (knew OR "should have known") /p (prior OR previous) /p (complaint! OR incident!)`
-3. For the best 5–10 matches, call `find_passages(case, 'count OR claim OR "cause of action" OR theory')`
+3. For the best 5–10 matches, batch them in `find_passages_batch` with topic `'count OR claim OR "cause of action" OR theory'`
    to see what was pleaded and what survived.
 4. Each doctrine a court used on facts like these is a candidate theory. Note
    the case as its first lead.
@@ -125,7 +125,7 @@ goal.
 5. Openings in the forum's own cases:
    - `"first impression" /p <term>`
    - `("need not decide" OR "need not reach" OR "express no opinion" OR "leave for another day") /p <term>`
-   - dissents: `find_passages(<case>, 'dissent')`, then `citing_cases` on the
+   - dissents: `find_passages_batch` (topic `'dissent'`), then `citing_cases` on the
      dissent's case to see whether later courts approved it.
 
 Label every persuasive authority with its leap (binding, persuasive or
@@ -140,7 +140,7 @@ Run the cheapest first. One that ends the theory saves all the others.
 | The clock has run | `limitations_period(claim, state)`, then `compute_deadline` from the accrual date; also notice-of-claim and contract notice periods |
 | An element can't be met | `claim_elements(claim, jurisdiction)`, read against the admitted and proven facts |
 | A document bars it | read the contract or release in the Project: arbitration, exculpatory, limitation, shortened-limitations and waiver clauses |
-| Binding authority rejects it | `search_cases('<term> /p (reject! OR "no duty" OR "not actionable" OR "does not apply" OR declin!)', court=<binding courts>)`; `citing_cases(<leading case>, query='reject! OR declin! OR distinguish!')` |
+| Binding authority rejects it | `search_cases_batch` with `'<term> /p (reject! OR "no duty" OR "not actionable" OR "does not apply" OR declin!)'` (`court=<binding courts>`); `citing_cases(<leading case>, query='reject! OR declin! OR distinguish!')` |
 | A doctrine bars it | economic loss, privity, immunity, preemption, standing, exhaustion |
 | The remedy isn't available | the statute's text, and `claim_elements` on the remedy |
 

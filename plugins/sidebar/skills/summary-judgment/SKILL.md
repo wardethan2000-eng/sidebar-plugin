@@ -60,10 +60,10 @@ the facts that depend on it as unknown.
 - **Elements:** call `claim_elements(claim, jurisdiction)` for every claim and
   affirmative defense at issue. Note which side bears the burden of proof at
   trial on each element: it decides what the movant must show.
-- Confirm every quote with `find_in_case` and every pin with `check_pin_cite`.
-  Run `check_good_law` on each case relied on beyond the standard.
+- Confirm quotes with `find_in_case` and batch all pins in `check_pin_cites`.
+  Run `check_good_law_batch` on all cases relied on beyond the standard.
 - **Contested legal points** (a doctrine that could defeat an element): use
-  `research_plan` and `search_cases`, with `citing_cases` and a fact query to find
+  `research_plan` and `search_cases_batch`, with `citing_cases` and a fact query to find
   cases on similar facts.
 
 ## 4. Do the analysis

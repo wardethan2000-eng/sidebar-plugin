@@ -50,11 +50,11 @@ and treat what depends on it as unknown.
 - **Elements:** call `claim_elements(claim, jurisdiction)` for each claim at issue.
   Take the elements from the binding statement it quotes, and cite that case.
 - **Confirm every quote and pin** before it goes in the file: use `find_in_case`
-  for the wording and `check_pin_cite` for the page.
+  for the wording and `check_pin_cites` for the pages.
 - **Grounds beyond failure to state a claim** (limitations, jurisdiction, immunity,
-  exhaustion): find the controlling authority with `search_cases` and
+  exhaustion): find the controlling authority with `search_cases_batch` and
   `research_plan`. Read the statute with the state statute tool.
-- **Good law:** call `check_good_law` on every case the analysis relies on for more
+- **Good law:** call `check_good_law_batch` on all cases the analysis relies on for more
   than the standard.
 
 ## 4. Do the analysis

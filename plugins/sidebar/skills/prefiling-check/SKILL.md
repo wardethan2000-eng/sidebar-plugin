@@ -67,14 +67,14 @@ steps 7 and 8 cover them.
 
 ## 4. Our authorities
 
-**Good law, every case.** Run `check_good_law` on each case the draft cites,
+**Good law, every case.** Batch all cases the draft cites into `check_good_law_batch`,
 string cites included. Read the SUBSEQUENT HISTORY first (reversed, vacated,
 review granted), then each STRONG and POSSIBLE flag, then the LATEST WORD. If
 the draft cites more than about 25 cases, do the key authorities first and say
 which are left.
 
 **Key authorities** are the 5–12 cases the main arguments rest on. For each one:
-1. **What it holds, against what we say it holds.** Use `find_passages` with
+1. **What it holds, against what we say it holds.** Batch them into `find_passages_batch` with
    our proposition as the topic. Flag:
    - dicta stated as a holding;
    - a concurrence, dissent or plurality cited as the court;
@@ -86,8 +86,8 @@ which are left.
    Run it again with a query built from the facts the other side will use to
    set our case apart.
 3. **Binding or not.** An unpublished decision, or one from a court that
-   doesn't bind the forum, cited as if it controls, is a fix. `get_case` gives
-   the court and status; `search_cases` with `forum` labels results binding or
+   doesn't bind the forum, cited as if it controls, is a fix. `get_cases` gives
+   the courts and statuses in one batch; `search_cases_batch` with `forum` labels results binding or
    persuasive.
 
 ## 5. What the other side will cite
@@ -98,7 +98,7 @@ which are left.
   wrong court system (federal or Kansas state), or softened in our favor. The
   authorities those tools rank highest that the draft doesn't cite are the ones
   the other side will.
-- **Adverse authority.** Run `search_cases` on each issue, with `court` set to
+- **Adverse authority.** Run `search_cases_batch` across the issues, with `court` set to
   the courts that bind the forum (`research_plan` lists them) and `forum` set,
   plus a fact-pattern query, for decisions that went the other way. Directly adverse binding authority the draft doesn't address is a
   fix: the other side will cite it, and counsel may have a duty to disclose it.
@@ -107,13 +107,13 @@ which are left.
   against our position.
 - **Their brief.** If we are responding or replying, list every argument and
   key authority in their brief that our draft doesn't answer.
-- **This judge.** If the judge is known, run `search_cases` in the forum's
+- **This judge.** If the judge is known, include a query in `search_cases_batch` in the forum's
   court with the issue's terms and the judge's last name. Opinions carry the
-  judge's name; confirm each hit is the judge's own ruling with `get_case`. A
+  judge's name; confirm the hits are the judge's own rulings in one `get_cases` call. A
   prior ruling by this judge on the issue, either way, goes in the report.
 
 Confirm every quote and pin you attribute to them with `find_in_case` and
-`check_pin_cite`. Never name a case you haven't opened.
+`check_pin_cites`. Never name a case you haven't opened.
 
 ## 6. Red team
 
@@ -160,14 +160,14 @@ Say each of these plainly under "Not checked". Never fill the gap from memory.
   Otherwise list what the user should check.
 - **The deadline:** compute it with `compute_deadline` when the trigger date is
   known (`rule='list'` shows the periods it knows). Otherwise say it is unknown.
-- **Statutes:** read each with the state statute tool (`kansas_statute`, with
+- **Statutes:** batch all cited sections into `read_statutes` (with
   `as_of` when the law on a past date matters, or the Missouri, Colorado and
   Texas tools) and confirm any quote. Other statutes and regulations have no
   tool: list them.
 - **Cases after the local copy's date** (the tools state it). A CourtListener
   search with `search_courtlistener` uses the user's daily requests: offer it
   for the key issues, and run it only if the user agrees.
-- **Pins** that `check_pin_cite` marks unchecked, e.g. a regional-reporter page
+- **Pins** that `check_pin_cites` marks unchecked, e.g. a regional-reporter page
   the copy lacks.
 - **Record documents** that aren't in the Project.
 
@@ -243,7 +243,7 @@ sentences, with the biggest risks.
 ## Our key authorities
 ### <Case> — we use it for: "<our proposition>" (draft p. <n>)
 - Holds: <quote, pin>
-- Good law: <check_good_law result>
+- Good law: <check_good_law_batch result>
 - Later courts: <limiting or distinguishing cases, each with its passage>
 - Binding here: <yes | no, and why>
 

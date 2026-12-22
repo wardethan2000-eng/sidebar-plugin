@@ -52,11 +52,11 @@ List every problem it finds.
 ## 4. Work through their key authorities
 
 The key authorities are the 5–12 cases their main arguments rest on. For each one:
-1. **What it holds.** Use `find_passages` with their proposition as the topic.
+1. **What it holds.** Batch them into `find_passages_batch` with each proposition as the topic.
    Compare the holding with how they describe it, and flag dicta presented as a
    holding, a dissent or concurrence cited as the court, or a fact pattern
    stretched to fit.
-2. **Good law.** Run `check_good_law`. Note any negative treatment and the latest
+2. **Good law.** Batch them into `check_good_law_batch`. Note any negative treatment and the latest
    word from the forum's high court.
 3. **Later courts that cut it back.** Use `citing_cases(case,
    query='distinguish! OR limit! OR inapposite OR "not applicable" OR declin!')`.
@@ -71,7 +71,7 @@ The key authorities are the 5–12 cases their main arguments rest on. For each 
   `legal_standard` and `claim_elements` for the forum. Flag wording that is
   outdated, softened or overstated.
 - **Omissions:** the authorities those tools rank highest that they don't cite,
-  and adverse binding authority they skip. Use `search_cases` on the issue,
+  and adverse binding authority they skip. Use `search_cases_batch` on the issues,
   binding courts only.
 - **Their facts against `facts.md`:** list each fact their brief states that
   conflicts with the ledger, or that it states without a record cite. A fact
@@ -102,7 +102,7 @@ last_run: <YYYY-MM-DD>
 ## Key authorities
 ### <Case> — their use: "<their characterization>" (brief p. <n>)
 - Holds: <quote, pin>
-- Good law: <check_good_law result>
+- Good law: <check_good_law_batch result>
 - Later courts: <limiting or distinguishing cases, each with its passage>
 - Our response: <one or two sentences>
 

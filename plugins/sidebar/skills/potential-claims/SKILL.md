@@ -65,14 +65,14 @@ what depends on it as unknown.
 - **Limitations:** `limitations_period(claim, jurisdiction)` for each candidate.
   Use the section the courts apply, the accrual rule they state, and any repose
   limit in the statute text. Never take a period from memory.
-- **Statutory claims:** read the statute itself (`kansas_statute` or the other
+- **Statutory claims:** batch all relevant sections in `read_statutes` (or the
   state tools), and `cases_citing_statute` for how courts apply it. Note
   pre-suit notice, fee-shifting and penalty provisions.
-- **Similar facts:** run `search_cases` with a fact-pattern query for the
+- **Similar facts:** run `search_cases_batch` with fact-pattern queries for the
   strongest claims, and `citing_cases` on the leading case, to find outcomes on
   facts like these.
 - **Confirm** every quote with `find_in_case` and every pin with
-  `check_pin_cite`. Run `check_good_law` on each case the analysis relies on.
+  `check_pin_cites`. Run `check_good_law_batch` on the cases the analysis relies on.
 
 ## 4. Do the analysis
 

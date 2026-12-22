@@ -142,8 +142,8 @@ For each item in scope, best-ranked first:
    - discovery searches, even for cases you remember;
    - the forward chase (`citing_cases` with `query=`) and the backward chase
      (`cited_authorities`);
-   - holdings read with `find_passages`;
-   - `check_good_law`'s LATEST WORD;
+   - holdings read with `find_passages_batch`;
+   - `check_good_law_batch`'s LATEST WORD;
    - adverse authority.
 
    Write the Rule section from this pass: verbatim quotes, pins, binding or
@@ -182,7 +182,7 @@ memo. "Nothing found" in a known hole is not "no authority".
 
 ## 6. Check and save each memo before the next
 
-1. Run `check_good_law` on each authority the answer rests on, and record it
+1. Run `check_good_law_batch` on the authorities the answer rests on, and record each
    in `verification` with the date. Words in quotation marks must be the
    court's; put a paraphrase, or the other side's argument, without them.
 2. Write the whole file into `verify_memo`: the full text you would save,

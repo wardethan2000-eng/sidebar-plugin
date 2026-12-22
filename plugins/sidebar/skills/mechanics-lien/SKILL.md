@@ -85,7 +85,7 @@ in the report what depends on it.
 
 ## 3. Read the statute, every run
 
-Call `kansas_statute` for K.S.A. 60-1101, 60-1102 and 60-1105, and add 60-1103
+Call `read_statutes` in one batch for K.S.A. 60-1101, 60-1102 and 60-1105, and add 60-1103
 (subcontractors and suppliers), 60-1103a (residential improvement), 60-1103b
 (new residential) and 60-1111 (public works) when they apply. Work from the
 text it returns, not from memory: the periods, the extension rule, the notice
@@ -123,7 +123,7 @@ it **documented** (a dated record shows work or delivery at the site that day),
 **client's word**, or **doubtful**. Ask whether the last work was part of the
 contract work itself, or a warranty call, a punch-list touch-up, a repair of
 the claimant's own defective work, or a trip made to extend the deadline. If it
-was any of those, research with `search_cases` (Kansas, then `kansas all`)
+was any of those, research with `search_cases_batch` (Kansas, then `kansas all`)
 whether that work counts as the last furnishing, and compute the deadline from
 the last undisputed date as well. Put both dates in the table and say which
 one to file by.
@@ -164,7 +164,7 @@ attorney's fees, collection costs, lost profit or overhead on work not done,
 delay or disruption damages, materials never delivered to the site, work on
 another property, and charges under a different contract. Keep the research
 short: one controlling Kansas authority per category, checked with
-`check_good_law`.
+`check_good_law_batch`.
 
 **Recommendation.** Give the amount the documents support (documented rows),
 the amount if partly documented rows are included, and what is excluded and
@@ -256,7 +256,7 @@ page with the form's exhibit heading style.
 **Other documents** (the 60-1103a warning statement, a notice of extension,
 proof of service) are separate files, made only when the user asks. Use the
 user's own form for each if they have one. A warning statement uses the
-statute's wording from `kansas_statute`, word for word, with only its blanks
+statute's wording from `read_statutes`, word for word, with only its blanks
 filled, and nothing added. A notice of extension follows the judicial council
 form the statute names; ask for it rather than inventing one.
 
@@ -356,7 +356,7 @@ statute subsection>
 ## Starting points
 
 These are leads for the research above, not a substitute for it. Read each
-with `find_passages` and run `check_good_law` before relying on it, and look
+with `find_passages_batch` and run `check_good_law_batch` before relying on it, and look
 for newer cases.
 - Reasonable itemization: *Kopp's Rug Co. v. Talbot*, 5 Kan. App. 2d 565, 572
   (1980); *Scott v. Strickland*, 10 Kan. App. 2d 14 (1984); *Huber Co. v.

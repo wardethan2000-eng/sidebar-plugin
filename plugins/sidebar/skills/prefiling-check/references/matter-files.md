@@ -143,3 +143,9 @@ How to keep the ledger:
   every document.
 - **Text for filing:** never put F-ids in a statement of facts, a brief or
   anything else meant for the court. Use the record cite there.
+
+## Sidebar tool habits
+
+- **Batch lookups instead of looping:** whenever you need more than one lookup, group them into a single call — `read_statutes` (up to 15 statutes, with `as_of` for Kansas), `search_cases_batch` (up to 6 searches), `find_passages_batch` (up to 15 case/topic lookups), `check_good_law_batch` (up to 12 cases), `get_cases` (up to 15 cases), and `check_pin_cites` (up to 15 pin/quote checks).
+- **Clickable citations:** before giving a chat reply that cites cases or statutes, call `cite_links` once with every authority you cite and put each returned link on its citation.
+- **Automatic gate checks:** `verify_memo` and `check_citations` verify case citations, quotes, and pin cites, check supported state statutes (K.S.A., RSMo, C.R.S.) for existence and repeal, and flag direct appellate reversals/vacaturs; still run `check_good_law_batch` for broader negative treatment across later cases.

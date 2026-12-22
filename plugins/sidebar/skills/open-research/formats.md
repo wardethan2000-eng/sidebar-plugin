@@ -177,8 +177,8 @@ whether it is answered; if an adverse search found nothing, the queries run>
 |---|---|---|---|---|---|---|
 
 ## Research log
-- discovery: search_cases `<query>` (<court>) → <n>; used: <cases>
-- adverse: search_cases `<query>` (<court>) → <n>
+- discovery: search_cases_batch `<query>` (<court>) → <n>; used: <cases>
+- adverse: search_cases_batch `<query>` (<court>) → <n>
 - chase: citing_cases(<case>, query=`<…>`) → <n>; cited_authorities(<case>)
 - recalled, then confirmed by: <case> ← <search that found it>
 - coverage notices: <copied from the tools>
